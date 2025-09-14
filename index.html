@@ -1,0 +1,133 @@
+!DOCTYPE html
+html lang=tr
+head
+meta charset=UTF-8
+meta name=viewport content=width=device-width, initial-scale=1.0
+titleEsiyla İçin Özel Çıkma Teklifititle
+style
+ { margin0; padding0; box-sizingborder-box; }
+body { font-family'Comic Sans MS', sans-serif; overflow-xhidden; scroll-behaviorsmooth; }
+
+ Bölümler 
+section {
+  height100vh;
+  displayflex;
+  flex-directioncolumn;
+  justify-contentcenter;
+  align-itemscenter;
+  font-size2em;
+  text-aligncenter;
+  padding 0 20px;
+  colorwhite;
+  positionrelative;
+  opacity0;
+  transform translateY(50px);
+  transition all 1s ease;
+}
+section.visible { opacity1; transformtranslateY(0); }
+
+#sec1 { backgroundlinear-gradient(135deg,#ff6f61,#ff9a8b);}
+#sec2 { backgroundlinear-gradient(135deg,#6b5b95,#b8a9c9);}
+#sec3 { backgroundlinear-gradient(135deg,#88b04b,#c5e99b);}
+#sec4 { backgroundlinear-gradient(135deg,#f7cac9,#fceade); colorblack;}
+#sec5 { backgroundlinear-gradient(135deg,#ffcc5c,#fff1a8); colorblack;}
+
+ Butonlar 
+.btn {
+  padding15px 30px;
+  font-size1.2em;
+  cursorpointer;
+  bordernone;
+  border-radius15px;
+  margin10px;
+  transition0.3s;
+  background#ff6f61;
+  colorwhite;
+}
+.btnhover { transform scale(1.1); background#ff3b3b; }
+
+ Emoji animasyonları 
+.emoji { positionabsolute; font-size2em; pointer-eventsnone; animation floatUp 1s forwards; }
+@keyframes floatUp {
+  0% { opacity1; transformtranslateY(0) scale(1);}
+  100% { opacity0; transformtranslateY(-120px) scale(1.5);}
+}
+
+ Shake animasyonu 
+@keyframes shake {
+  0%,100%{transformtranslateY(0);}
+  25%{transformtranslateY(-10px);}
+  50%{transformtranslateY(10px);}
+  75%{transformtranslateY(-10px);}
+}
+.shake { animation shake 0.5s infinite; }
+style
+head
+body
+
+section id=sec1
+  Hey Esi! 👋
+section
+
+section id=sec2
+  Uzun zamandır sana söylemek istediğim bir şey var… 📝br
+  Yıllar geçse de, senin gülüşünü, bakışını, konuşmanı unutamadım.  
+  Her şeyin kalbimde çok özel. 💕
+section
+
+section id=sec3
+  Seninle geçen anlar benim için bir hazine gibi… 😍br
+  Bazen gülüşünü düşünürken kendimi kaybediyorum, bazen heyecanlanıyorum…  
+  Her an seni düşündüğüm için şükrediyorum.
+section
+
+section id=sec4
+  Seninle geleceği hayal ediyorum…  
+  Hayallerimde hep sen varsın. 🌟  
+  Tüm anılarımızı biriktirmek istiyorum. 💖
+section
+
+section id=sec5
+  Bana çıkmayı kabul eder misin 💌brbr
+  button class=btn onclick=celebrate('❤️')Evet!button
+  button class=btn onclick=shakeOnly()Hayırbutton
+section
+
+script
+ Kaydırma ile görünür yapma
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () = {
+  const scrollY = window.scrollY + window.innerHeight1.2;
+  sections.forEach(sec={
+    if(sec.offsetTop  scrollY){
+      sec.classList.add('visible');
+    }
+  });
+});
+
+ Evet butonu fonksiyonu
+function celebrate(emoji){
+  for(let i=0;i50;i++){  
+    const span = document.createElement('span');
+    span.className='emoji';
+    span.innerText=emoji;
+    span.style.left=Math.random()90+'%';
+    span.style.top=Math.random()80+'%';
+    span.style.fontSize=(20+Math.random()30)+'px';
+    document.body.appendChild(span);
+    setTimeout(()={ span.remove(); },1500);
+  }
+  alert('Ooo harika! 💕 Seni çok seviyorum Esi! Yıllar geçse de unutamadım seni.');
+}
+
+ Hayır butonu fonksiyonu
+function shakeOnly(){
+  const sec = document.getElementById('sec5');
+  sec.classList.add('shake');
+  setTimeout(()={ sec.classList.remove('shake'); },1000);
+  alert('Hmm… belki sonra 😂 Ama yine de seni seviyorum!');
+}
+script
+
+body
+html
